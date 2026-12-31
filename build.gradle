@@ -16,9 +16,12 @@ subprojects {
             options.encoding = 'UTF-8'
         }
         tasks.withType(Test).configureEach {
+            defaultCharacterEncoding = 'UTF-8'
             useJUnitPlatform()
             testLogging { events 'passed', 'skipped', 'failed' }
         }
+        tasks.withType(ProcessResources).configureEach { filteringCharset = 'UTF-8' }
+        tasks.withType(JavaExec).configureEach { defaultCharacterEncoding = 'UTF-8' }
         tasks.named('jar') { from rootProject.file('LICENSE') }
     }
 }

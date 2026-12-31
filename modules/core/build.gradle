@@ -38,9 +38,9 @@ processResources {
 }
 
 tasks.named('runServer') {
+    def config = layout.projectDirectory.file('run/server/server.properties').asFile
     standardInput = System.in
     doFirst {
-        def config = file('run/server/server.properties')
         if (!config.exists()) {
             config.parentFile.mkdirs()
             config.text = 'server-ip=127.0.0.1\nonline-mode=true\n'
@@ -49,6 +49,28 @@ tasks.named('runServer') {
         config.withInputStream { props.load(it) }
         if (props['server-ip'] != '127.0.0.1' || props['online-mode'] != 'true') {
             throw new GradleException('Require server-ip=127.0.0.1 and online-mode=true')
+        }
+    }
+}
+
+// Load only the files installed in the isolated instance, never the source outputs.
+tasks.register('runPackagedClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    def profile = providers.gradleProperty('profile').getOrElse('Clean')
+    if (!(profile in ['Clean', 'Performance', 'Technical', 'Full'])) {
+        throw new GradleException("Unknown client profile: $profile")
+    }
+    def home = System.getenv('LOCALAPPDATA') ?: System.getProperty('user.home')
+    def instance = new File(home, "IndustrialDev/phase0-263/instances/Fabric-${minecraft_version}-$profile")
+    runDir.set(instance)
+    mods.setFrom([])
+    def binary = tasks.named('jar').flatMap { it.archiveFile }
+    dependsOn tasks.named('jar')
+    def api = new File(instance, "mods/fabric-api-${fabric_api_version}.jar")
+    doFirst {
+        def jarFile = binary.get().asFile
+        def installed = new File(instance, "mods/${jarFile.name}")
+        if (!api.isFile() || !installed.isFile() || java.nio.file.Files.mismatch(jarFile.toPath(), installed.toPath()) != -1) {
+            throw new GradleException("Install the matching API and built JAR in $instance/mods first")
         }
     }
 }

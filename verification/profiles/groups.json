@@ -1,0 +1,7 @@
+{
+  "Clean": [],
+  "Performance": ["sodium", "lithium", "iris", "complementary-reimagined"],
+  "Technical": ["carpet", "malilib", "litematica", "minihud", "tweakeroo", "tweakermore"],
+  "Full": ["sodium", "lithium", "iris", "complementary-reimagined", "carpet", "malilib", "litematica", "minihud", "tweakeroo", "tweakermore", "xaeros-minimap", "xaeros-world-map", "jade", "imblocker-original", "faithful-32x"],
+  "Server": []
+}

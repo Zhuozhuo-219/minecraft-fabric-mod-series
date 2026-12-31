@@ -30,6 +30,6 @@ Set-Location -LiteralPath $repo
 git log -1 --oneline
 ```
 
-确认所需提交已在远端。若仍仅在原电脑本地，可在原仓库执行 `git bundle create "$HOME\phase0.bundle" main`，将这个文件交给团队成员后用 `git clone "$HOME\phase0.bundle" "$repo"` 替代上面的克隆命令。检出无需复制用户缓存、游戏或参考文件。
+先确认远端包含所需提交。若提交只在原电脑本地，原电脑在 main 分支执行 `git bundle create "$HOME\phase0.bundle" HEAD main`。将文件放入新电脑用户目录后，用 `git clone --branch main "$HOME\phase0.bundle" "$repo"` 替代上面的克隆命令。显式指定 main 可避免部分 Git 默认寻找 master 而留下空工作区。检出无需复制用户缓存、游戏或参考文件，首次构建仍需联网。
 
 接着按 [Windows 终端与 IDE](windows.md) 设置环境。首次校验会下载 Gradle、Loom、游戏和 Maven 依赖，运行客户端时另行下载资源。等待命令结束，核对退出码和非零测试数。

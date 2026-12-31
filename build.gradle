@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+subprojects {
+    pluginManager.withPlugin('java') {
+        group = 'io.github.zhuozhuo219.industrial'
+        version = project.mod_version
+        repositories { mavenCentral() }
+        java {
+            toolchain.languageVersion = JavaLanguageVersion.of(project.java_version as int)
+            withSourcesJar()
+        }
+        tasks.withType(JavaCompile).configureEach {
+            options.release = project.java_version as int
+            options.encoding = 'UTF-8'
+        }
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+            testLogging { events 'passed', 'skipped', 'failed' }
+        }
+        tasks.named('jar') { from rootProject.file('LICENSE') }
+    }
+}
+
+tasks.register('checkJvm') {
+    doLast {
+        println "Gradle JVM: ${System.getProperty('java.runtime.version')} @ ${System.getProperty('java.home')}"
+        if (JavaVersion.current().majorVersion != project.java_version) {
+            throw new GradleException("Gradle must run on Java ${project.java_version}")
+        }
+    }
+}

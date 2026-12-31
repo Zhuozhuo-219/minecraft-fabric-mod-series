@@ -12,6 +12,7 @@
 
 # Package Files #
 *.jar
+!/gradle/wrapper/gradle-wrapper.jar
 *.war
 *.nar
 *.ear
@@ -22,3 +23,29 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Local tools, generated files and game data
+.gradle/
+build/
+out/
+bin/
+.idea/
+.vscode/
+*.iml
+local.properties
+.env
+run/
+runs/
+.minecraft/
+instances/
+Fabric-26.3-*/
+logs/
+crash-reports/
+saves/
+world/
+mods/
+shaderpacks/
+resourcepacks/
+eula.txt
+server.properties
+/Fabric-26.3-Setup.md

@@ -58,6 +58,7 @@ try {
 
 ## 工程导航
 
+- [模组设计手册](design/README.md) · [功能路线图](design/roadmap.md) · [创意库](design/concepts/README.md)
 - [版本与选择依据](architecture/environment.md) · [故障排查](docs/development/troubleshooting.md)
 - [测试、专服与兼容性操作](docs/testing.md) · [ENV-001 验收条件](specs/core/ENV-001.md)
 - [本次验证报告与兼容矩阵](verification/phase-0.md) · [锁定文件](verification/profiles/mods.lock.json)

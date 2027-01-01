@@ -49,3 +49,6 @@ resourcepacks/
 eula.txt
 server.properties
 /Fabric-26.3-Setup.md
+
+# personal workspace settings
+.workspace/

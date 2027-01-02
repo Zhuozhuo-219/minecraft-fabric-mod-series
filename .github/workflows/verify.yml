@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '25.0.5+8'
+          # setup-java compares the complete Temurin build metadata.
+          java-version: '25.0.5+8.0.LTS'
       - name: Verify with an empty Gradle home
         shell: pwsh
         run: |

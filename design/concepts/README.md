@@ -13,9 +13,10 @@
 | [基础建筑方块](industrial-automation.md#基础建筑方块) | 竖半砖 |
 | [流体与气体](industrial-automation.md#流体与气体) | 石油、氢气、导气管 |
 | [工业运输](industrial-automation.md#工业运输) | 传送带、传送带分流器、传送带接口 |
-| [能源](industrial-automation.md#能源) | 风能发电机、地热发电机 |
+| [能源](industrial-automation.md#能源) | 风能发电机、地热发电机、电线 |
 | [自动化与存储](industrial-automation.md#自动化与存储) | 特殊合成站、无人机、无人机站、容纳终端 |
 | [矿物资源](industrial-automation.md#矿物资源) | 钛矿石、硅矿石 |
+| [玩法建构](industrial-automation.md#玩法建构) | 护卫、望远镜、标点 |
 
 提案进入详细设计后，在原条目附上[模组](../templates/module.md)或[功能](../templates/feature.md)设计链接，后续讨论集中到新页。
 
